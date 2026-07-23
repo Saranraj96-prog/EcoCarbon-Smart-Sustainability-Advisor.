@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCarbon - Smart Sustainability Advisor</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for sleek icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF Library for generating downloaded reports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Background Animated Light Orbs -->
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+    <div class="bg-glow-orb orb-3"></div>
+    <div class="bg-glow-orb orb-4"></div>
+
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon-wrapper">
+                    <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 7.07 18.06 3 13.06 2.05L12 2Z" fill="url(#leafGradient)" />
+                        <path d="M12 2C7 8 8 16 12 20C16 16 17 8 12 2Z" fill="#a855f7" opacity="0.8" />
+                        <defs>
+                            <linearGradient id="leafGradient" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#34d399" />
+                                <stop offset="1" stop-color="#c084fc" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>EcoCarbon <span class="badge-tag">Advisor</span></h1>
+            </div>
+            
+            <nav class="nav-tabs">
+                <button class="nav-tab active" id="tab-calculator" onclick="switchTab('calculator-view')">
+                    <i class="fa-solid fa-calculator"></i> Assessment
+                </button>
+                <button class="nav-tab" id="tab-reports" onclick="switchTab('reports-view')">
+                    <i class="fa-solid fa-folder-open"></i> View Reports
+                </button>
+                <button class="nav-tab" id="tab-stats" onclick="switchTab('stats-view')">
+                    <i class="fa-solid fa-chart-simple"></i> Analytics & Stats
+                </button>
+            </nav>
+        </header>
+
+        <!-- Dynamic Page Hero Landing Banner -->
+        <div class="hero-banner-card glass-card">
+            <div class="hero-overlay"></div>
+            <img src="hero.png" alt="Solarpunk ecological future landscape" class="hero-img">
+            <div class="hero-info">
+                <span class="pill-pre">SMART GREEN TRACKING</span>
+                <h2>Measure. Shrink. Neutralize.</h2>
+                <p>Welcome to EcoCarbon, your cyber-sustainability advisor. Pinpoint elements of your lifestyle carbon output, toggle individual device profiles, record purchases, and instantly download PDF certificates.</p>
+            </div>
+        </div>
+
+        <!-- Main Page Layout -->
+        <main class="app-main-content">
+            
+            <!-- VIEW 1: CALCULATOR & REAL-TIME DASHBOARD -->
+            <div id="calculator-view" class="tab-panel active">
+                <div class="dashboard-grid">
+                    
+                    <!-- Left: Parameters & Assessment Form -->
+                    <section class="details-panel glass-card">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-user-gear text-cyan"></i>
+                            <h2>Personal Details & Habits</h2>
+                        </div>
+                        
+                        <div class="form-fieldset">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="user-name">First Name</label>
+                                    <input type="text" id="user-name" placeholder="Enter name..." value="Guest User">
+                                </div>
+                                <div class="input-group age-group">
+                                    <label for="user-age">Age</label>
+                                    <input type="number" id="user-age" min="1" max="120" value="25">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group checkbox-group">
+                                <label class="checkbox-container">
+                                    <span class="checkbox-label">Do you recycle household waste?</span>
+                                    <input type="checkbox" id="user-recycle" checked>
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="panel-header section-divider">
+                            <i class="fa-solid fa-car-side text-cyan"></i>
+                            <h2>Transport Mode Selection</h2>
+                        </div>
+                        
+                        <div class="transport-grid">
+                            <div class="transport-card" data-mode="1" data-factor="0" onclick="selectTransport(this)">
+                                <i class="fa-solid fa-person-walking"></i>
+                                <span>Walking</span>
+                                <small class="emission-tag text-green">0.0 CO₂/km</small>
+                            </div>
+                            <div class="transport-card" data-mode="2" data-factor="0" onclick="selectTransport(this)">
+                                <i class="fa-solid fa-bicycle"></i>
+                                <span>Cycle</span>
+                                <small class="emission-tag text-green">0.0 CO₂/km</small>
+                            </div>
+                            <div class="transport-card" data-mode="3" data-factor="0.09" onclick="selectTransport(this)">
+                                <i class="fa-solid fa-bus"></i>
+                                <span>Bus</span>
+                                <small class="emission-tag">0.09 CO₂/km</small>
+                            </div>
+                            <div class="transport-card" data-mode="4" data-factor="0.11" onclick="selectTransport(this)">
+                                <i class="fa-solid fa-motorcycle"></i>
+                                <span>Bike</span>
+                                <small class="emission-tag">0.11 CO₂/km</small>
+                            </div>
+                            <div class="transport-card active" data-mode="5" data-factor="0.21" onclick="selectTransport(this)">
+                                <i class="fa-solid fa-car"></i>
+                                <span>Car</span>
+                                <small class="emission-tag text-red">0.21 CO₂/km</small>
+                            </div>
+                        </div>
+
+                        <div class="panel-header section-divider">
+                            <i class="fa-solid fa-route text-cyan"></i>
+                            <h2>Mobility Metrics (Monthly)</h2>
+                        </div>
+                        
+                        <div class="sliders-container">
+                            <div class="slider-control">
+                                <div class="slider-label">
+                                    <span><i class="fa-solid fa-route"></i> Travel Distance</span>
+                                    <span class="slider-val" id="val-distance">150 km</span>
+                                </div>
+                                <input type="range" id="input-distance" min="0" max="2500" value="150" class="styled-range">
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-label">
+                                    <span><i class="fa-solid fa-plane"></i> Monthly Flights Taken</span>
+                                    <span class="slider-val" id="val-flights">1 flight</span>
+                                </div>
+                                <input type="range" id="input-flights" min="0" max="10" value="1" class="styled-range">
+                            </div>
+                        </div>
+
+                        <div class="panel-header section-divider">
+                            <i class="fa-solid fa-bolt text-purple"></i>
+                            <h2>Home Appliances & Electricity</h2>
+                        </div>
+
+                        <div class="appliance-selector-card">
+                            <div class="appliance-grid">
+                                <!-- AC Module -->
+                                <div class="appliance-panel" id="appliance-panel-ac">
+                                    <div class="appliance-head">
+                                        <div class="appliance-icon"><i class="fa-solid fa-wind"></i></div>
+                                        <div class="appliance-labels">
+                                            <strong>Air Conditioner</strong>
+                                            <small id="ac-unit-estimate">Est. 180 Units</small>
+                                        </div>
+                                        <label class="toggle-slider">
+                                            <input type="checkbox" id="toggle-ac" checked onchange="toggleApplianceState('ac')">
+                                            <span class="slider-round"></span>
+                                        </label>
+                                    </div>
+                                    <div class="appliance-control-slider" id="ac-slider-wrap">
+                                        <div class="slider-label">
+                                            <span>Hours/Day</span>
+                                            <span class="sub-val" id="val-ac-hours">4 hours</span>
+                                        </div>
+                                        <input type="range" id="input-ac-hours" min="1" max="24" value="4" class="styled-range styled-range-purple">
+                                    </div>
+                                </div>
+
+                                <!-- Fridge Module -->
+                                <div class="appliance-panel" id="appliance-panel-fridge">
+                                    <div class="appliance-head">
+                                        <div class="appliance-icon"><i class="fa-solid fa-snowflake"></i></div>
+                                        <div class="appliance-labels">
+                                            <strong>Refrigerator</strong>
+                                            <small>Est. 45 Units/Mo</small>
+                                        </div>
+                                        <label class="toggle-slider">
+                                            <input type="checkbox" id="toggle-fridge" checked onchange="toggleApplianceState('fridge')">
+                                            <span class="slider-round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- TV Module -->
+                                <div class="appliance-panel" id="appliance-panel-tv">
+                                    <div class="appliance-head">
+                                        <div class="appliance-icon"><i class="fa-solid fa-tv"></i></div>
+                                        <div class="appliance-labels">
+                                            <strong>Television</strong>
+                                            <small id="tv-unit-estimate">Est. 9 Units</small>
+                                        </div>
+                                        <label class="toggle-slider">
+                                            <input type="checkbox" id="toggle-tv" checked onchange="toggleApplianceState('tv')">
+                                            <span class="slider-round"></span>
+                                        </label>
+                                    </div>
+                                    <div class="appliance-control-slider" id="tv-slider-wrap">
+                                        <div class="slider-label">
+                                            <span>Hours/Day</span>
+                                            <span class="sub-val" id="val-tv-hours">3 hours</span>
+                                        </div>
+                                        <input type="range" id="input-tv-hours" min="1" max="24" value="3" class="styled-range styled-range-purple">
+                                    </div>
+                                </div>
+
+                                <!-- Water Module standard -->
+                                <div class="appliance-panel full-row-appliance">
+                                    <div class="slider-control" style="width: 100%;">
+                                        <div class="slider-label">
+                                            <span><i class="fa-solid fa-droplet text-cyan"></i> Monthly Water Usage</span>
+                                            <span class="slider-val" id="val-water">400 L</span>
+                                        </div>
+                                        <input type="range" id="input-water" min="0" max="3000" value="400" step="50" class="styled-range styled-range-purple">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="power-estimate-banner">
+                                <span>Calculated Power Usage</span>
+                                <strong id="calculated-total-power">234.0 Units / Month</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel-header section-divider">
+                            <i class="fa-solid fa-cart-shopping text-purple"></i>
+                            <h2>Consumer Purchases & Shopping</h2>
+                        </div>
+
+                        <div class="sliders-container">
+                            <div class="slider-control">
+                                <div class="slider-label">
+                                    <span><i class="fa-solid fa-shirt"></i> Clothing & Garments Bought</span>
+                                    <span class="slider-val" id="val-clothing">2 items / Mo</span>
+                                </div>
+                                <input type="range" id="input-clothing" min="0" max="30" value="2" class="styled-range styled-range-purple">
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-label">
+                                    <span><i class="fa-solid fa-laptop"></i> Gadgets & Electronics Bought</span>
+                                    <span class="slider-val" id="val-electronics">0 items</span>
+                                </div>
+                                <input type="range" id="input-electronics" min="0" max="5" value="0" class="styled-range styled-range-purple">
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-label">
+                                    <span><i class="fa-solid fa-utensils"></i> Meat / Beef Packaged Meals</span>
+                                    <span class="slider-val" id="val-meat">15 meals / Mo</span>
+                                </div>
+                                <input type="range" id="input-meat" min="0" max="90" value="15" class="styled-range styled-range-purple">
+                            </div>
+
+                            <div class="slider-control">
+                                <div class="slider-label">
+                                    <span><i class="fa-solid fa-bottle-water"></i> Plastic Bottles Bought</span>
+                                    <span class="slider-val" id="val-plastic">10 bottles / Mo</span>
+                                </div>
+                                <input type="range" id="input-plastic" min="0" max="100" value="10" class="styled-range styled-range-purple">
+                            </div>
+                        </div>
+
+                        <div class="action-buttons-group">
+                            <button class="btn-premium btn-save" onclick="saveCurrentReport()">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Eco Assessment
+                            </button>
+                            <button class="btn-secondary" onclick="resetForm()">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Center & Right: Live Monitor & Intelligent Advisory -->
+                    <div class="results-column">
+                        <!-- Neon Light Moving Card -->
+                        <section class="live-monitor-card glow-card">
+                            <div class="glow-card-content">
+                                <div class="gauge-section">
+                                    <div class="radial-gauge-container">
+                                        <svg class="gauge-ring-svg" viewBox="0 0 160 160">
+                                            <!-- Gauge Background -->
+                                            <circle class="gauge-ring-bg" cx="80" cy="80" r="70" />
+                                            <!-- Gauge Active Segment -->
+                                            <circle class="gauge-ring-fill" id="gauge-fill" cx="80" cy="80" r="70" stroke-dasharray="440" stroke-dashoffset="440" />
+                                        </svg>
+                                        <div class="gauge-overlay">
+                                            <div class="gauge-head">EMISSION ESTIMATE</div>
+                                            <div class="gauge-value" id="gauge-co2-number">0.00</div>
+                                            <div class="gauge-unit">kg CO₂</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="rating-badge-container">
+                                        <span class="rating-label" id="rating-label-desc">Rating</span>
+                                        <h3 class="rating-value" id="eco-score-rating">Good</h3>
+                                        <div class="status-pill green" id="eco-status-pill">SUSTAINABLE</div>
+                                    </div>
+                                </div>
+
+                                <div class="assessment-details-banner">
+                                    <div class="banner-stat">
+                                        <small>Initials</small>
+                                        <strong id="live-initials">GUE</strong>
+                                    </div>
+                                    <div class="banner-stat">
+                                        <small>Weekly Average</small>
+                                        <strong id="live-weekly-estimate">0.00 kg</strong>
+                                    </div>
+                                    <div class="banner-stat">
+                                        <small>Transport</small>
+                                        <strong id="live-transport-name">Car</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Personalized Suggestions -->
+                        <section class="suggestions-card glass-card">
+                            <div class="panel-header">
+                                <i class="fa-solid fa-lightbulb text-yellow"></i>
+                                <h2>Tailored Recommendations</h2>
+                            </div>
+                            
+                            <div class="suggestions-list-box" id="live-suggestions-list">
+                                <!-- Suggested items inject in Javascript -->
+                                <div class="suggestion-item">
+                                    <i class="fa-solid fa-circle-check text-green"></i> Use public transport once or twice a week.
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- VIEW 2: REPORTS & DATABASE -->
+            <div id="reports-view" class="tab-panel">
+                <div class="reports-container glass-card">
+                    <div class="panel-header flex-header">
+                        <div class="header-prefix">
+                            <i class="fa-solid fa-list-check text-cyan"></i>
+                            <h2>Carbon Assessment Log</h2>
+                        </div>
+                        
+                        <!-- Search panel -->
+                        <div class="search-bar-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="report-search-input" onkeyup="filterReports()" placeholder="Search user reports by name...">
+                        </div>
+                    </div>
+
+                    <div class="table-scroll-container">
+                        <table class="reports-table">
+                            <thead>
+                                <tr>
+                                    <th>Initials</th>
+                                    <th>User Name</th>
+                                    <th>Age</th>
+                                    <th>Transport Mode</th>
+                                    <th>Carbon Footprint</th>
+                                    <th>Score Rating</th>
+                                    <th>Status Value</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body">
+                                <!-- Generated Dynamically -->
+                                <tr>
+                                    <td colspan="8" class="empty-table-state">No assessments matching search.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Report Detail Drawer -->
+                <div class="detail-drawer-overlay" id="detail-drawer" onclick="closeDetailsDrawer()">
+                    <div class="detail-drawer-content" onclick="event.stopPropagation()">
+                        <button class="close-drawer-btn" onclick="closeDetailsDrawer()">&times;</button>
+                        <div class="drawer-header">
+                            <div class="eco-avatar" id="drawer-avatar">JS</div>
+                            <h3 id="drawer-user-name">John Smith</h3>
+                            <span class="status-pill status-pill-drawer green" id="drawer-status">Eco Friendly</span>
+                        </div>
+                        <div class="drawer-body">
+                            <div class="drawer-stat-grid">
+                                <div class="drawer-stat-card">
+                                    <small>Recorded Age</small>
+                                    <strong id="drawer-age">34</strong>
+                                </div>
+                                <div class="drawer-stat-card">
+                                    <small>Transport Selection</small>
+                                    <strong id="drawer-transport">Bus</strong>
+                                </div>
+                                <div class="drawer-stat-card">
+                                    <small>Carbon Footprint</small>
+                                    <strong id="drawer-carbon" class="text-emerald">23.40 kg CO₂</strong>
+                                </div>
+                                <div class="drawer-stat-card">
+                                    <small>Performance score</small>
+                                    <strong id="drawer-score">Excellent</strong>
+                                </div>
+                            </div>
+
+                            <div class="drawer-breakdown-section">
+                                <h4>Carbon Elements Allocation</h4>
+                                <div class="drawer-breakdown-details" id="drawer-breakdown-details">
+                                    <!-- Dynamic elements insert -->
+                                </div>
+                            </div>
+
+                            <div class="drawer-suggestions-section">
+                                <h4>Advisory & Custom Suggestions</h4>
+                                <ul class="drawer-suggestions-list" id="drawer-suggestions-list">
+                                    <li>No items</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="drawer-footer-actions">
+                                <button class="btn-premium" id="drawer-download-pdf-btn">
+                                    <i class="fa-solid fa-file-pdf"></i> Download PDF Report
+                                </button>
+                                <button class="btn-secondary" onclick="closeDetailsDrawer()">Close Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: STATS & ANALYTICS -->
+            <div id="stats-view" class="tab-panel">
+                <div class="analytics-layout-grid">
+                    
+                    <!-- Stats Grid top cards -->
+                    <div class="stat-summary-boxes">
+                        <div class="stat-box glass-card border-left-emerald">
+                            <div class="stat-box-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-box-metrics">
+                                <h3 id="stat-total-assessments">0</h3>
+                                <small>Assessments Created</small>
+                            </div>
+                        </div>
+
+                        <div class="stat-box glass-card border-left-red">
+                            <div class="stat-box-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="stat-box-metrics">
+                                <h3 id="stat-highest-carbon">0.00</h3>
+                                <small>Highest (kg CO₂)</small>
+                            </div>
+                        </div>
+
+                        <div class="stat-box glass-card border-left-green">
+                            <div class="stat-box-icon" style="background: rgba(52, 211, 153, 0.1); color: #34d399;"><i class="fa-solid fa-leaf"></i></div>
+                            <div class="stat-box-metrics">
+                                <h3 id="stat-lowest-carbon">0.00</h3>
+                                <small>Lowest (kg CO₂)</small>
+                            </div>
+                        </div>
+
+                        <div class="stat-box glass-card border-left-blue">
+                            <div class="stat-box-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="stat-box-metrics">
+                                <h3 id="stat-avg-carbon">0.00</h3>
+                                <small>Average (kg CO₂)</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carbon Breakdown Custom Chart -->
+                    <div class="analytics-charts-card glass-card">
+                        <div class="panel-header">
+                            <i class="fa-solid fa-seedling text-cyan"></i>
+                            <h2>Environmental Carbon Footprint Spectrum</h2>
+                        </div>
+                        <p class="chart-instructions-sub">Interactive chart representing your carbon metrics against global standards. Lower is cleaner.</p>
+                        
+                        <div class="dynamic-chart-canvas">
+                            <div class="bar-chart-y-axis">
+                                <span>High (400+)</span>
+                                <span>Avg (250)</span>
+                                <span>Med (150)</span>
+                                <span>Low (50)</span>
+                                <span>Clean (0)</span>
+                            </div>
+                            
+                            <div class="bar-chart-data-area" id="analytics-bar-chart">
+                                <!-- Columns filled by Javascript dynamically based on logs -->
+                                <div class="chart-empty-message">No assessments logged yet. Insert records to visualize.</div>
+                            </div>
+                        </div>
+
+                        <!-- Chart Legends -->
+                        <div class="chart-legends-footer">
+                            <div class="legend-item"><span class="legend-dot green"></span> Excellent (&lt; 50)</div>
+                            <div class="legend-item"><span class="legend-dot blue"></span> Good (50 - 99)</div>
+                            <div class="legend-item"><span class="legend-dot yellow"></span> Average (100 - 149)</div>
+                            <div class="legend-item"><span class="legend-dot red"></span> High Impact (150+)</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="app-footer-tag">
+            <p>EcoCarbon Smart Sustainability Advisor © 2026. Built with Vanilla Web Architecture.</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
